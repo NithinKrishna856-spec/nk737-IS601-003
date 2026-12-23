@@ -60,6 +60,15 @@ def list_customers(limit: int = 10, name: str = None, phone: str = None):
 
 
 
+@app.get("/customers/{id}")
+def retrieve_customer(id: int):
+    with connect_database() as con:
+        cursor = con.cursor()
+        customer = cursor.execute("Select * from customers where id = ?", (id,)).fetchone()
+        if customer is None:
+            return {"error": "No Customer found"}
+        return dict(customer)
+
 @app.delete("/customers/{id}")
 def remove_customer(id: int):    
     with connect_database() as con:
@@ -156,28 +165,6 @@ def update_order(id: int, order: dict):
         return {"message": "Order updated"}
 
 # Limited list views
-
-@app.get("/customers")
-def list_customers(limit: int = 10, name: str = None, phone: str = None):
-    with connect_database() as con:
-        cursor = con.cursor()
-        query = "SELECT * FROM Customers"
-        conditions = []
-        params = []
-
-        if name:
-            conditions.append("name LIKE ?")
-            params.append(f"%{name}%")
-        if phone:
-            conditions.append("phone = ?")
-            params.append(phone)
-        if conditions:
-            query += " WHERE " + " AND ".join(conditions)
-        query += " LIMIT ?"
-        params.append(limit)
-
-        customers = cursor.execute(query, params).fetchall()
-        return {"customers": [dict(customer) for customer in customers]}
 
 @app.get("/items")
 def list_items(limit: int = 10, name: str = None, min_price: float = None, max_price: float = None):

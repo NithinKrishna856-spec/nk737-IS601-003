@@ -5,3 +5,4 @@ exercise_4/__pycache__/
 # Python virtual environments
 venv/
 .venv/
+.pytest_cache/

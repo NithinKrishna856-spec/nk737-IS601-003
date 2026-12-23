@@ -72,6 +72,13 @@ import sqlite3
 # Define the database file path
 DATABASE_FILE = "db.sqlite"
 
+# Indexes for the columns that the list endpoints filter on
+INDEXES = [
+    "CREATE INDEX IF NOT EXISTS idx_customers_phone ON customers(phone)",
+    "CREATE INDEX IF NOT EXISTS idx_orders_customer_id ON orders(customer_id)",
+    "CREATE INDEX IF NOT EXISTS idx_orders_timestamp ON orders(timestamp)",
+]
+
 def create_tables():
     # Connect to the SQLite database
     with sqlite3.connect(DATABASE_FILE) as con:
@@ -109,6 +116,9 @@ def create_tables():
             FOREIGN KEY (item_id) REFERENCES items(id)
         )''')
         
+        for statement in INDEXES:
+            cursor.execute(statement)
+
         # Commit changes and close connection
         con.commit()
 
