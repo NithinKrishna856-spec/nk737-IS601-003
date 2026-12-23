@@ -1,3 +1,7 @@
 db_file
 __pycache__/
 exercise_4/__pycache__/
+
+# Python virtual environments
+venv/
+.venv/
